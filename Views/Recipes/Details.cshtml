@@ -1,0 +1,19 @@
+@model RecipeShareApp.Models.Recipe
+@using RecipeShareApp.Extensions
+@{
+    ViewData["Title"] = Model?.Title ?? "Details";
+}
+@if(Model==null){
+  <div class="alert alert-warning">Recipe not found.</div>
+}else{
+  <div class="card">
+    <div class="card-body">
+      <h3>@Model.Title</h3>
+      <p><strong>Chef:</strong> @Model.Chef?.Name</p>
+      <p><strong>Cuisine:</strong> @Model.Cuisine?.Name</p>
+      <p><strong>Spice:</strong> @(Model.SpiceLevel.HasValue ? Model.SpiceLevel.ToString() : "N/A")</p>
+      <p><strong>Time:</strong> @Model.CookingMinutes.ToFriendlyTime()</p>
+      <p>@Model.Description</p>
+    </div>
+  </div>
+}

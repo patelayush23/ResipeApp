@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Welcome";
+    var timeOfDay = ViewBag.TimeOfDay as string ?? "Day";
+}
+
+<div class="row">
+  <div class="col-md-8">
+    <h1>@ViewBag.AppName</h1>
+    <p class="lead">@ViewBag.Usage</p>
+
+    <h4>Quick Actions</h4>
+    <p>
+      <a class="btn btn-primary" asp-controller="Recipes" asp-action="Index">Browse Recipes</a>
+      <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Welcome">Welcome Page</a>
+    </p>
+
+    <form asp-controller="Home" asp-action="SetFavorite" method="post">
+      <div class="mb-3">
+        <label for="recipeId" class="form-label">Mark recipe as favorite (enter ID 1-10)</label>
+        <input type="number" class="form-control" name="recipeId" id="recipeId" min="1" max="10" value="1" />
+      </div>
+      <button class="btn btn-success" type="submit">Set Favorite</button>
+    </form>
+
+    <hr />
+
+  <h5>Session & Cookies</h5>
+  <p>Last saved recipe id (from Session): @Context.Session.GetInt32("LastRecipeId")</p>
+  <p>Favorites cookie: @Context.Request.Cookies["favorites"]</p>
+  </div>
+
+  <div class="col-md-4 text-center">
+    <h3>Good @timeOfDay!</h3>
+    <img src="~/images/@(timeOfDay.ToLower()).svg" class="img-fluid rounded shadow" alt="Meal time image" />
+    <p class="mt-2">Enjoy exploring recipes perfect for @timeOfDay.ToLower()!</p>
+  </div>
+</div>

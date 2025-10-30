@@ -1,0 +1,50 @@
+@model List<RecipeShareApp.Models.Recipe>
+@using RecipeShareApp.Extensions
+@{
+    ViewData["Title"] = "Recipes";
+    var category = ViewBag.Category ?? "All";
+}
+
+<h2>Recipes - Category: @category</h2>
+
+<form class="mb-3" method="get" asp-controller="Recipes" asp-action="Index">
+  <div class="input-group">
+    <input class="form-control" name="category" placeholder="Filter by category (Breakfast/Lunch/Dinner/Snack)" />
+    <button class="btn btn-outline-secondary" type="submit">Filter</button>
+  </div>
+</form>
+
+<table class="table table-striped table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>#</th>
+      <th>Title</th>
+      <th>Chef</th>
+      <th>Cuisine</th>
+      <th>Spice Level</th>
+      <th>Cooking Time</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+  @foreach(var r in Model){
+    <tr>
+      <td>@r.Id</td>
+      <td>@r.Title</td>
+      <td>@r.Chef?.Name</td>
+      <td>@r.Cuisine?.Name</td>
+      <td>@(r.SpiceLevel.HasValue ? r.SpiceLevel.ToString() : "N/A")</td>
+      <td>@r.CookingMinutes.ToFriendlyTime()</td>
+      <td>
+        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@r.Id">Details</a>
+        <form asp-action="VerifyAndView" method="post" class="d-inline">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="id" value="@r.Id" />
+          <input type="hidden" name="verificationToken" value="token-@r.Id" />
+          <button class="btn btn-sm btn-secondary" type="submit">Verify & View</button>
+        </form>
+      </td>
+    </tr>
+  }
+  </tbody>
+</table>
